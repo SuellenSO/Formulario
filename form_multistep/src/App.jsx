@@ -1,14 +1,13 @@
-
 import './App.css'
-import {GrFormNext, GrFormPrevious} from 'react-icons/gr'
-import {FiSend} from 'react-icons/fi'
+import { useState } from 'react'
+import { GrFormNext, GrFormPrevious } from 'react-icons/gr'
+import { FiSend } from 'react-icons/fi'
 import UserForm from './components/UserForm'
 import ReviewForm from './components/ReviewForm'
 import Thanks from './components/Thanks'
 import Steps from './components/Steps'
-
-import { useForm } from "./hooks/UseForm"
-import { useState } from 'react'
+import ReviewList from './components/ReviewList'
+import { useForm } from './hooks/UseForm'
 
 const formTemplate = {
   name: "",
@@ -19,19 +18,34 @@ const formTemplate = {
 
 function App() {
   const [data, setData] = useState(formTemplate)
+  const [reviews, setReviews] = useState([])
 
   const updateFieldHandler = (key, value) => {
-  setData((prev) => {
-    return { ...prev, [key]: value };
-  });
-};
+    setData((prev) => {
+      return { ...prev, [key]: value }
+    })
+  }
 
   const formComponents = [
-  <UserForm data={data} updateFieldHandler={updateFieldHandler}/>, 
-  <ReviewForm data={data} updateFieldHandler={updateFieldHandler}/>, 
-  <Thanks data={data} />]
+    <UserForm data={data} updateFieldHandler={updateFieldHandler} />,
+    <ReviewForm data={data} updateFieldHandler={updateFieldHandler} />,
+    <Thanks data={data} />
+  ]
 
-  const {currentStep, currentComponent, changeStep, isLastStep, isFirstStep } = useForm(formComponents)
+  const { currentStep, currentComponent, changeStep, isLastStep, isFirstStep } = useForm(formComponents)
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+
+    if (!isLastStep) {
+      changeStep(currentStep + 1)
+      return
+    }
+
+    setReviews((prev) => [{ ...data, id: Date.now() }, ...prev])
+    setData(formTemplate)
+    changeStep(0)
+  }
 
   return (
     <div className="app">
@@ -43,29 +57,30 @@ function App() {
       </div>
       <div className="form-container">
         <Steps currentStep={currentStep} />
-        <form onSubmit={(e) => changeStep(currentStep + 1, e)}>
+        <form onSubmit={handleSubmit}>
           <div className="inputs-container">{currentComponent}</div>
           <div className="actions">
             {!isFirstStep && (
-              <button type="button" onClick={() => changeStep(currentStep - 1)}> 
-              <GrFormPrevious />
-              <span>Voltar</span> 
-            </button>
+              <button type="button" onClick={() => changeStep(currentStep - 1)}>
+                <GrFormPrevious />
+                <span>Voltar</span>
+              </button>
             )}
-             {!isLastStep ? (
-             <button type="Submit"> 
-              <span>Avançar</span>
-              <GrFormNext />
-            </button>
-             ) : (
-             <button type="button"> 
-              <span>Enviar</span>
-              <FiSend />
-            </button>
-             )}
+            {!isLastStep ? (
+              <button type="submit">
+                <span>Avançar</span>
+                <GrFormNext />
+              </button>
+            ) : (
+              <button type="submit">
+                <span>Enviar</span>
+                <FiSend />
+              </button>
+            )}
           </div>
         </form>
       </div>
+      <ReviewList reviews={reviews} />
     </div>
   )
 }

@@ -1,0 +1,27 @@
+.review-list {
+  max-width: 600px;
+  margin: 2rem auto 0;
+}
+
+.review-list h3 {
+  margin-bottom: 1rem;
+}
+
+.review-card {
+  background-color: #fff;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  overflow-wrap: break-word;
+}
+
+.review-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.4rem 0;
+}
+
+.review-rating svg {
+  fill: #7076f4;
+}
