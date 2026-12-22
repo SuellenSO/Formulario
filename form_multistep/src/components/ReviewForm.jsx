@@ -45,7 +45,7 @@ const ReviewForm = ({data, updateFieldHandler}) => {
             <textarea 
               name="comment" 
               id="comment"
-              placeholder="Conte como foi sua exoeriência com o produto..."
+              placeholder="Conte como foi sua experiência com o produto..."
               required 
               value={data.comment || ""}
            onChange={(e) => updateFieldHandler("comment", e.target.value)}>
