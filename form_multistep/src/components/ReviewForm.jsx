@@ -3,7 +3,9 @@ import {
   BsFillEmojiSmileFill,
   BsFillEmojiNeutralFill,
   BsFillEmojiFrownFill
-} from "react-icons/bs"
+} from "react-icons/bs";
+
+import "./ReviewForm.css";
 
 const ReviewForm = () => {
   return (
@@ -35,9 +37,10 @@ const ReviewForm = () => {
             <textarea 
               name="comment" 
               id="comment"
-              placeholder="Conte como foi sua exoeriência com o produto...">
-              required  
-              </textarea></div>
+              placeholder="Conte como foi sua exoeriência com o produto..."
+              required>
+            </textarea>
+          </div>
         </div>
   )
 }
